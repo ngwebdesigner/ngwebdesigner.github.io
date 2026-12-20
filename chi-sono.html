@@ -28,6 +28,11 @@
 
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/xmas.css" />
     <style>
       body {
         font-family: "Plus Jakarta Sans", sans-serif;
@@ -81,7 +86,7 @@
       <header
         class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-indigo-500/20 px-4 sm:px-6 py-4 shadow-lg shadow-indigo-950/20 w-full"
       >
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-3">
           <!-- BRAND / LOGO -->
           <a href="index.html" class="flex items-center gap-3 group">
             <div
@@ -104,7 +109,15 @@
           </a>
 
           <!-- MENU DROP-DOWN -->
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              class="xmas-btn whitespace-nowrap"
+              data-xmas-toggle
+              aria-pressed="true"
+            >
+              Addobbi: ON
+            </button>
             <label
               for="page-selector"
               class="text-xs font-mono text-cyan-400 hidden sm:block"
@@ -124,6 +137,13 @@
           </div>
         </div>
       </header>
+
+      <!-- BANNER NATALIZIO DISCRETO -->
+      <div class="max-w-6xl mx-auto px-4 pt-4 relative z-10 w-full">
+        <div class="xmas-banner text-center">
+          Edizione natalizia attiva — disattivabile in qualsiasi momento dal pulsante in alto.
+        </div>
+      </div>
 
       <!-- CONTENUTO PRINCIPALE -->
       <main
@@ -510,6 +530,7 @@
         <div
           class="max-w-7xl mx-auto px-4 flex flex-col items-center space-y-4"
         >
+          <span class="xmas-garland">✦ Edizione festiva</span>
           <div class="flex items-center space-x-6">
             <a
               href="https://github.com/ngwebdesigner"
@@ -663,10 +684,8 @@
       </div>
     </div>
 
-    <!-- SCRIPTS -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        // Modal Promo
         const modal = document.getElementById("promo-modal");
         const modalBox = document.getElementById("promo-modal-box");
         const openBtn = document.getElementById("open-promo-modal");
@@ -712,7 +731,6 @@
           });
         }
 
-        // --- GESTIONE SEZIONE ESPANDIBILE "CHI SONO" ---
         const toggleBtn = document.getElementById("toggleStoryBtn");
         const storyContent = document.getElementById("storyContent");
         const arrowIcon = document.getElementById("arrowIcon");
@@ -737,5 +755,6 @@
         }
       });
     </script>
+    <script src="/xmas.js" defer></script>
   </body>
 </html>

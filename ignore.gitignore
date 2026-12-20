@@ -1,2 +1,12 @@
-.env
 node_modules/
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+dist/
+build/

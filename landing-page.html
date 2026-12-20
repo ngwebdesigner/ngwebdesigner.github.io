@@ -28,6 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/xmas.css" />
 
     <!-- Stripe.js SDK Official v3 -->
     <script src="https://js.stripe.com/v3/"></script>
@@ -121,7 +122,7 @@
       <header
         class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-xl border-b border-indigo-500/20 px-4 sm:px-6 py-4 shadow-lg shadow-indigo-950/30 w-full"
       >
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-3">
           <!-- BRAND / LOGO JPG -->
           <a href="/" class="flex items-center gap-3 group">
             <div
@@ -143,7 +144,15 @@
             </div>
           </a>
 
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              class="xmas-btn whitespace-nowrap"
+              data-xmas-toggle
+              aria-pressed="true"
+            >
+              Addobbi: ON
+            </button>
             <!-- PULSANTE CARRELLO FLOTTANTE NELLA NAVBAR -->
             <button
               id="cart-btn"
@@ -175,6 +184,13 @@
         </div>
       </header>
 
+      <!-- BANNER NATALIZIO DISCRETO -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 w-full">
+        <div class="xmas-banner text-center">
+          Edizione natalizia attiva — disattivabile in qualsiasi momento dal pulsante in alto.
+        </div>
+      </div>
+
       <!-- CONTENUTO STORE E-COMMERCE -->
       <main
         class="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex-grow w-full space-y-16"
@@ -203,7 +219,6 @@
 
         <!-- GRIGLIA PRODOTTI (I 3 PACCHETTI) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          
           <!-- PRODOTTO 1: SMALL -->
           <div
             class="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-xl flex flex-col justify-between hover:border-cyan-500/50 hover:shadow-cyan-500/10 transition-all duration-300 relative group"
@@ -352,7 +367,6 @@
               <span>🛒</span>
             </button>
           </div>
-
         </div>
 
         <!-- GARANZIA & SICUREZZA BANNER -->
@@ -386,6 +400,7 @@
         class="border-t border-slate-900 bg-slate-950/80 text-center py-6 text-xs text-slate-500 font-mono relative z-10 w-full"
       >
         <div class="max-w-7xl mx-auto px-4 flex flex-col items-center space-y-4">
+          <span class="xmas-garland">✦ Edizione festiva</span>
           <div class="flex items-center space-x-6">
             <a
               href="https://github.com/ngwebdesigner"
@@ -818,16 +833,14 @@
             method: 'POST',
             body: formData
           });
-          
+
           const json = await response.json();
-          
+
           if (!response.ok || !json.url) {
             throw new Error(json.error || "Impossibile inizializzare la sessione di pagamento.");
           }
 
-          // REINDIRIZZAMENTO DIRETTO A STRIPE CHECKOUT
           window.location.href = json.url;
-
         } catch (err) {
           console.error("Errore durante il checkout:", err);
           alert(err.message || "Si è verificato un errore durante l'avvio del pagamento.");
@@ -857,7 +870,6 @@
         }, 2500);
       }
 
-      // GESTIONE POPUP PROMO & EVENTI DOM
       document.addEventListener("DOMContentLoaded", () => {
         aggiornaInterfacciaCarrello();
 
@@ -905,5 +917,6 @@
         }
       });
     </script>
+    <script src="/xmas.js" defer></script>
   </body>
 </html>

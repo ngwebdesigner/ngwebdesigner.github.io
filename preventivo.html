@@ -32,6 +32,7 @@
       href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/xmas.css" />
     <!-- Script Cloudflare Turnstile -->
     <script
       src="https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -126,7 +127,7 @@
       <header
         class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-indigo-500/20 px-4 sm:px-6 py-4 shadow-lg shadow-indigo-950/30 w-full"
       >
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-3">
           <!-- BRAND / LOGO JPG -->
           <a href="index.html" class="flex items-center gap-3 group">
             <div
@@ -148,7 +149,15 @@
             </div>
           </a>
 
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              class="xmas-btn whitespace-nowrap"
+              data-xmas-toggle
+              aria-pressed="true"
+            >
+              Addobbi: ON
+            </button>
             <label
               for="page-selector"
               class="text-xs font-mono text-cyan-400 hidden sm:block"
@@ -170,6 +179,13 @@
           </div>
         </div>
       </header>
+
+      <!-- BANNER NATALIZIO DISCRETO -->
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-4 w-full">
+        <div class="xmas-banner text-center">
+          Edizione natalizia attiva — disattivabile in qualsiasi momento dal pulsante in alto.
+        </div>
+      </div>
 
       <!-- FORM PREVENTIVO & FAQ INTERATTIVA -->
       <main
@@ -367,7 +383,7 @@
                   >
                   e l'informativa sulla
                   <a
-                    href="#"
+                    href="/privacy.html"
                     class="text-cyan-400 underline hover:text-cyan-300"
                     >Privacy Policy</a
                   >
@@ -376,7 +392,7 @@
               </label>
             </div>
 
-            <!-- CAMPO HONEYPOT ANTI-BOT (Nascosto agli utenti, i bot lo riempiono) -->
+            <!-- CAMPO HONEYPOT ANTI-BOT -->
             <div
               class="hidden"
               aria-hidden="true"
@@ -715,6 +731,7 @@
         <div
           class="max-w-7xl mx-auto px-4 flex flex-col items-center space-y-4"
         >
+          <span class="xmas-garland">✦ Edizione festiva</span>
           <div class="flex items-center space-x-6">
             <a
               href="https://github.com/ngwebdesigner"
@@ -868,10 +885,8 @@
       </div>
     </div>
 
-    <!-- SCRIPTS -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        // Gestione Invio Modulo via AJAX a Cloudflare Worker
         const form = document.getElementById("form-preventivo");
         const feedback = document.getElementById("form-feedback");
         const submitBtn = document.getElementById("submit-btn");
@@ -899,12 +914,10 @@
             );
             feedback.textContent = "Invio della richiesta in corso...";
 
-            // 1. Controllo Honeypot Anti-Bot
             const honeyPotField = form.querySelector(
               'input[name="confirmit_email"]',
             );
             if (honeyPotField && honeyPotField.value !== "") {
-              // È un bot: fingiamo che sia andato tutto bene ma blocchiamo l'invio reale
               feedback.classList.remove(
                 "bg-indigo-500/20",
                 "text-indigo-300",
@@ -924,7 +937,6 @@
               return;
             }
 
-            // 2. Controllo base email (presenza della @)
             const emailInput = form.querySelector('input[name="email"]');
             const emailValue = emailInput.value.trim();
             if (!emailValue.includes("@")) {
@@ -997,7 +1009,6 @@
           });
         }
 
-        // Modal Promo
         const modal = document.getElementById("promo-modal");
         const modalBox = document.getElementById("promo-modal-box");
         const openBtn = document.getElementById("open-promo-modal");
@@ -1043,7 +1054,6 @@
           });
         }
 
-        // FAQ Accordion
         const faqToggles = document.querySelectorAll(
           "#faq-preventivi .faq-toggle",
         );
@@ -1089,5 +1099,6 @@
         });
       });
     </script>
+    <script src="/xmas.js" defer></script>
   </body>
 </html>

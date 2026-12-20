@@ -33,6 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/xmas.css" />
     <style>
       body {
         font-family: "Plus Jakarta Sans", sans-serif;
@@ -120,7 +121,7 @@
       <header
         class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-indigo-500/20 px-4 sm:px-6 py-4 shadow-lg shadow-indigo-950/30 w-full"
       >
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-3">
           <!-- BRAND / LOGO JPG -->
           <a href="index.html" class="flex items-center gap-3 group">
             <div
@@ -142,7 +143,15 @@
             </div>
           </a>
 
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              class="xmas-btn whitespace-nowrap"
+              data-xmas-toggle
+              aria-pressed="true"
+            >
+              Addobbi: ON
+            </button>
             <label
               for="page-selector"
               class="text-xs font-mono text-cyan-400 hidden sm:block"
@@ -162,6 +171,13 @@
           </div>
         </div>
       </header>
+
+      <!-- BANNER NATALIZIO DISCRETO -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 w-full">
+        <div class="xmas-banner text-center">
+          Buone feste da NG Web Designer — i progetti continuano anche a dicembre.
+        </div>
+      </div>
 
       <!-- HERO SECTION HOMEPAGE -->
       <main
@@ -449,6 +465,7 @@
         <div
           class="max-w-7xl mx-auto px-4 flex flex-col items-center space-y-4"
         >
+          <span class="xmas-garland">✦ Edizione festiva</span>
           <div class="flex items-center space-x-6">
             <a
               href="https://github.com/ngwebdesigner"
@@ -524,12 +541,10 @@
       id="promo-modal"
       class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 ease-out"
     >
-      <!-- Box della Modal -->
       <div
         id="promo-modal-box"
         class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-slate-100 shadow-2xl relative transform scale-95 translate-y-4 opacity-0 transition-all duration-300 ease-out"
       >
-        <!-- Pulsante Chiudi X -->
         <button
           id="close-promo-modal"
           type="button"
@@ -538,7 +553,6 @@
           &times;
         </button>
 
-        <!-- Titolo Modal -->
         <div class="flex items-center gap-2 mb-5">
           <span
             class="bg-red-500/10 text-red-500 font-mono text-xs font-bold px-3 py-1 rounded-full border border-red-500/20 uppercase tracking-wider"
@@ -548,7 +562,6 @@
           <h3 class="text-xl font-extrabold text-white">Porta 3 Amici</h3>
         </div>
 
-        <!-- Contenuto Regolamento -->
         <div
           class="text-sm text-slate-200 space-y-4 leading-relaxed border-t border-slate-800 pt-4"
         >
@@ -594,7 +607,6 @@
           </p>
         </div>
 
-        <!-- Bottone d'azione -->
         <div class="mt-8 pt-4 border-t border-slate-800 flex justify-end">
           <button
             id="close-promo-modal-btn"
@@ -607,7 +619,6 @@
       </div>
     </div>
 
-    <!-- SCRIPT JAVASCRIPT PER LE ANIMAZIONI -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const modal = document.getElementById("promo-modal");
@@ -616,7 +627,6 @@
         const closeBtn = document.getElementById("close-promo-modal");
         const closeBtn2 = document.getElementById("close-promo-modal-btn");
 
-        // Funzione per Aprire la Modal
         const openModal = () => {
           modal.classList.remove("pointer-events-none", "opacity-0");
           modal.classList.add("opacity-100");
@@ -625,7 +635,6 @@
           modalBox.classList.add("scale-100", "translate-y-0", "opacity-100");
         };
 
-        // Funzione per Chiudere la Modal con Animazione
         const closeModal = () => {
           modalBox.classList.remove(
             "scale-100",
@@ -664,5 +673,6 @@
         }
       });
     </script>
+    <script src="/xmas.js" defer></script>
   </body>
 </html>
