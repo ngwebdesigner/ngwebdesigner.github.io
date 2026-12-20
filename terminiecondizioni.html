@@ -24,6 +24,7 @@
       href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/xmas.css" />
     <style>
       body {
         font-family: "Plus Jakarta Sans", sans-serif;
@@ -80,11 +81,11 @@
         ></div>
       </div>
 
-      <!-- HEADER & NAVBAR INIZIALE (SENZA MENU SELECT) -->
+      <!-- HEADER & NAVBAR -->
       <header
         class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-indigo-500/20 px-4 sm:px-6 py-4 shadow-lg shadow-indigo-950/30 w-full"
       >
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-3">
           <!-- BRAND / LOGO JPG -->
           <a href="index.html" class="flex items-center gap-3 group">
             <div
@@ -96,7 +97,11 @@
                 class="w-full h-full object-cover rounded-[10px]"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <div class="w-full h-full bg-slate-900 rounded-[10px] hidden items-center justify-center font-bold text-cyan-400 text-xs">NG</div>
+              <div
+                class="w-full h-full bg-slate-900 rounded-[10px] hidden items-center justify-center font-bold text-cyan-400 text-xs"
+              >
+                NG
+              </div>
             </div>
 
             <div>
@@ -108,11 +113,19 @@
             </div>
           </a>
 
-          <!-- LINK DI RITORNO ALLA HOME -->
-          <div class="flex items-center">
+          <!-- TOGGLE NATALE + LINK DI RITORNO ALLA HOME -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              class="xmas-btn whitespace-nowrap"
+              data-xmas-toggle
+              aria-pressed="true"
+            >
+              Addobbi: ON
+            </button>
             <a
               href="index.html"
-              class="text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-cyan-500/30 hover:border-cyan-400 shadow-sm"
+              class="text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-cyan-500/30 hover:border-cyan-400 shadow-sm whitespace-nowrap"
             >
               <span>&larr;</span>
               <span>Torna alla Home</span>
@@ -121,101 +134,185 @@
         </div>
       </header>
 
+      <!-- BANNER NATALIZIO DISCRETO -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 w-full">
+        <div class="xmas-banner text-center">
+          Buone feste da NG Web Designer — i progetti continuano anche a dicembre.
+        </div>
+      </div>
+
       <!-- CONTENUTO PRINCIPALE TERMINI E CONDIZIONI -->
       <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 flex-grow w-full">
         <!-- TESTATA PAGINA -->
-        <div class="mb-10 text-center sm:text-left border-b border-slate-800/80 pb-8">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-indigo-500/30 text-indigo-400 text-xs font-mono mb-4">
-            <span>LEGAL & POLICY</span>
+        <div
+          class="mb-10 text-center sm:text-left border-b border-slate-800/80 pb-8"
+        >
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-indigo-500/30 text-indigo-400 text-xs font-mono mb-4"
+          >
+            <span>LEGAL &amp; POLICY</span>
           </div>
-          <h1 class="text-3xl sm:text-5xl font-black text-white mb-4 leading-tight tracking-tight">
+          <h1
+            class="text-3xl sm:text-5xl font-black text-white mb-4 leading-tight tracking-tight"
+          >
             Termini e Condizioni
           </h1>
           <p class="text-slate-400 text-xs sm:text-sm font-mono">
-            NG Web Designer di Nicusor George Alexandru
+            Ultimo aggiornamento: dicembre 2026 &bull; NG Web Designer di
+            Nicusor George Alexandru
           </p>
         </div>
 
         <!-- SEZIONI DOCUMENTO -->
         <div class="space-y-6 text-slate-300 leading-relaxed text-sm sm:text-base">
           <!-- Sezione 1 -->
-          <section class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <h2 class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <span class="text-cyan-400 font-mono text-sm">01.</span> Accettazione dei Termini
+          <section
+            class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all"
+          >
+            <h2
+              class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2"
+            >
+              <span class="text-cyan-400 font-mono text-sm">01.</span>
+              Accettazione dei Termini
             </h2>
             <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-              Accedendo e utilizzando i servizi e il sito web offerti da <strong class="text-white">NG Web Designer</strong>, l'utente accetta integralmente i presenti Termini e Condizioni. Qualora non si intenda accettare qualsiasi parte di questi termini, si invita a non procedere nell'utilizzo dei nostri servizi.
+              Accedendo e utilizzando i servizi e il sito web offerti da
+              <strong class="text-white">NG Web Designer</strong>, l'utente
+              accetta integralmente i presenti Termini e Condizioni. Qualora non
+              si intenda accettare qualsiasi parte di questi termini, si invita
+              a non procedere nell'utilizzo dei nostri servizi.
             </p>
           </section>
 
           <!-- Sezione 2 -->
-          <section class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <h2 class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <span class="text-cyan-400 font-mono text-sm">02.</span> Servizi Offerti
+          <section
+            class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all"
+          >
+            <h2
+              class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2"
+            >
+              <span class="text-cyan-400 font-mono text-sm">02.</span> Servizi
+              Offerti
             </h2>
             <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-3">
-              NG Web Designer fornisce servizi professionali nell'ambito del digitale, tra cui:
+              NG Web Designer fornisce servizi professionali nell'ambito del
+              digitale, tra cui:
             </p>
-            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-400 space-y-2 pl-2">
-              <li>Progettazione e sviluppo di siti web su misura e landing page.</li>
-              <li>Ottimizzazione delle prestazioni, responsive design e SEO base.</li>
-              <li>Consulenza tecnica, personalizzazione grafica ed assistenza continuativa.</li>
+            <ul
+              class="list-disc list-inside text-xs sm:text-sm text-slate-400 space-y-2 pl-2"
+            >
+              <li>
+                Progettazione e sviluppo di siti web su misura e landing page.
+              </li>
+              <li>
+                Ottimizzazione delle prestazioni, responsive design e SEO base.
+              </li>
+              <li>
+                Consulenza tecnica, personalizzazione grafica ed assistenza
+                continuativa.
+              </li>
             </ul>
             <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-3">
-              I dettagli operativi, i costi e le tempistiche di ciascun progetto vengono formalizzati ed approvati singolarmente tramite preventivo dedicato.
+              I dettagli operativi, i costi e le tempistiche di ciascun progetto
+              vengono formalizzati ed approvati singolarmente tramite preventivo
+              dedicato.
             </p>
           </section>
 
           <!-- Sezione 3 -->
-          <section class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <h2 class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <span class="text-cyan-400 font-mono text-sm">03.</span> Proprietà Intellettuale
+          <section
+            class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all"
+          >
+            <h2
+              class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2"
+            >
+              <span class="text-cyan-400 font-mono text-sm">03.</span> Proprietà
+              Intellettuale
             </h2>
             <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-              Tutti i contenuti originali, il layout grafico ed il codice sviluppato restano di proprietà riservata di NG Web Designer fino al saldo finale e completo del corrispettivo pattuito. A saldo avvenuto, i diritti d'uso ed eventuale proprietà del codice d'interfaccia si trasferiscono al cliente secondo le clausole definite nel contratto/preventivo di riferimento.
+              Tutti i contenuti originali, il layout grafico ed il codice
+              sviluppato restano di proprietà riservata di NG Web Designer fino
+              al saldo finale e completo del corrispettivo pattuito. A saldo
+              avvenuto, i diritti d'uso ed eventuale proprietà del codice
+              d'interfaccia si trasferiscono al cliente secondo le clausole
+              definite nel contratto/preventivo di riferimento.
             </p>
           </section>
 
           <!-- Sezione 4 -->
-          <section class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <h2 class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <span class="text-cyan-400 font-mono text-sm">04.</span> Limitazione di Responsabilità
+          <section
+            class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all"
+          >
+            <h2
+              class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2"
+            >
+              <span class="text-cyan-400 font-mono text-sm">04.</span>
+              Limitazione di Responsabilità
             </h2>
             <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-              Pur garantendo la massima diligenza e cura nella realizzazione tecnica dei progetti, NG Web Designer non è responsabile per malfunzionamenti o disservizi derivanti da terze parti (es. server hosting, fornitori di dominio, API esterne) o dovuti a interventi o modifiche improprie eseguite dal cliente o da terzi non autorizzati.
+              Pur garantendo la massima diligenza e cura nella realizzazione
+              tecnica dei progetti, NG Web Designer non è responsabile per
+              malfunzionamenti o disservizi derivanti da terze parti (es. server
+              hosting, fornitori di dominio, API esterne) o dovuti a interventi
+              o modifiche improprie eseguite dal cliente o da terzi non
+              autorizzati.
             </p>
           </section>
 
           <!-- Sezione 5 -->
-          <section class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <h2 class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <span class="text-cyan-400 font-mono text-sm">05.</span> Modifiche ai Termini
+          <section
+            class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all"
+          >
+            <h2
+              class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2"
+            >
+              <span class="text-cyan-400 font-mono text-sm">05.</span> Modifiche
+              ai Termini
             </h2>
             <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-              Ci riserviamo la facoltà di apportare modifiche o aggiornamenti alle presenti condizioni in qualsiasi momento. Tali modifiche avranno efficacia dalla data di pubblicazione su questa pagina web.
+              Ci riserviamo la facoltà di apportare modifiche o aggiornamenti
+              alle presenti condizioni in qualsiasi momento. Tali modifiche
+              avranno efficacia dalla data di pubblicazione su questa pagina
+              web.
             </p>
           </section>
 
           <!-- Sezione 6 -->
-          <section class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <h2 class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <span class="text-cyan-400 font-mono text-sm">06.</span> Contatti e Informazioni
+          <section
+            class="bg-slate-900/60 border border-indigo-500/20 rounded-2xl p-6 sm:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all"
+          >
+            <h2
+              class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2"
+            >
+              <span class="text-cyan-400 font-mono text-sm">06.</span> Contatti
+              e Informazioni
             </h2>
             <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-              Per domande, chiarimenti o richieste di assistenza relative ai nostri Termini e Condizioni o ai servizi offerti, è possibile fare riferimento ai nostri canali di contatto ufficiali indicati sulla Homepage.
+              Per domande, chiarimenti o richieste di assistenza relative ai
+              nostri Termini e Condizioni o ai servizi offerti, puoi contattarci
+              via email a
+              <a
+                href="mailto:nicusorgeorge.lav@gmail.com"
+                class="text-cyan-400 hover:underline"
+                >nicusorgeorge.lav@gmail.com</a
+              >
+              o telefonicamente al
+              <a href="tel:3517653272" class="text-cyan-400 hover:underline"
+                >3517653272</a
+              >.
             </p>
           </section>
         </div>
       </main>
 
-      <!-- FOOTER RISCRITTO SECONDO LA TUA RICHIESTA -->
+      <!-- FOOTER -->
       <footer
         class="border-t border-slate-900 bg-slate-950/80 text-center py-6 text-xs text-slate-500 font-mono relative z-10 w-full"
       >
         <div
           class="max-w-7xl mx-auto px-4 flex flex-col items-center space-y-4"
         >
-          <!-- LINK AI SOCIAL NETWORK -->
+          <span class="xmas-garland">✦ Edizione festiva</span>
           <div class="flex items-center space-x-6">
             <a
               href="https://github.com/ngwebdesigner"
@@ -271,9 +368,13 @@
             </a>
           </div>
 
-          <!-- COPYRIGHT CON LINK AI TERMINI E CONDIZIONI INCLUSO -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs">
-            <p>&copy; <span id="year"></span> NG Web Designer • Nicusor George Alexandru</p>
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs"
+          >
+            <p>
+              &copy; <span id="year"></span> NG Web Designer • Nicusor George
+              Alexandru
+            </p>
             <span class="hidden sm:inline text-slate-700">•</span>
             <a
               href="terminiecondizioni.html"
@@ -281,14 +382,18 @@
             >
               Termini e Condizioni
             </a>
+            <span class="hidden sm:inline text-slate-700">•</span>
+            <a
+              href="privacy.html"
+              class="text-cyan-400 hover:underline transition-colors font-semibold"
+            >
+              Privacy Policy
+            </a>
           </div>
         </div>
       </footer>
     </div>
 
-    <!-- SCRIPT ANNO DINAMICO -->
-    <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+    <script src="/xmas.js" defer></script>
   </body>
 </html>
